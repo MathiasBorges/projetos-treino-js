@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Qual o maior?</title>
+</head>
+<body style="background:linear-gradient(to right, bisque, skyblue);">
+	<h1 style="text-align: center;">Descubra qual é o maior</h1><hr>
+	<p style="margin:20px 0 0 20px;"><strong>> </strong> significa maior <br><strong>< </strong> significa menor</p>
+	<div>
+		Digite um número<input type="number" class="numb1">
+		Digite outro número<input type="number" class="numb2">
+		<button onclick="checa()">Verificar</button>
+	</div>
+	<p class="txt">O resultado será aqui...</p>
+
+</body>
+</html>
+<style type="text/css">
+	*{font-family:Arial ;margin: 0;}
+	div{position:absolute;top:25%;left:50%;transform: translate(-50%,-50%);display: flex;align-items: center;flex-direction: column;border: 1px solid red;padding: 10px;gap: 20px;border-radius: 3px;}button{cursor: pointer;} .txt{text-align: center;transform: translateY(320px);}
+</style>
+<script type="text/javascript">
+	function checa(){
+		let n1 = Number(document.querySelector(".numb1").value);
+		let n2 = Number(document.querySelector(".numb2").value);
+		let text = document.querySelector(".txt");
+		if (n1 == n2) {
+			text.innerText = `Os valores ${n1} e ${n2}, são iguais.`
+		}else if(n1>n2){
+			text.innerText=`O valor ${n1} é > que ${n2}.`
+		}
+		else{text.innerText=`O valor ${n2} é < que ${n1}`}
+	}
+</script>

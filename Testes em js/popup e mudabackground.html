@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>
+		pop horrível
+	</title>
+</head>
+<body>
+	<div class="conteiner">
+		<button class="verm" id="btnverm">Vermelho</button>
+		<button class="verd" id="btnverd">Verde</button>
+		<button class="azul" id="btnazul">Azul</button>
+	</div>
+	
+	<button id="abre">
+		Mudar de página
+	</button>
+	<dialog id="pop">
+		<h2>Quer sair da página??</h2>
+		<button id="pxp">Sim</button> <button id="fecha">Não</button>
+	</dialog>
+</body>
+</html>
+
+<script type="text/javascript">
+	/*muda background*/
+	document.getElementById("btnverm").addEventListener("click", function (){
+		document.querySelector("body").setAttribute("class","verm")
+	})
+	document.getElementById("btnverd").addEventListener("click", function(){
+		document.querySelector("body").setAttribute("class","verd")
+	})
+	document.getElementById("btnazul").addEventListener("click", function () {
+		document.querySelector("body").setAttribute("class","azul")
+	})
+	/*pop up*/
+	const abre = document.getElementById("abre")
+	const pop = document.getElementById("pop")
+	const nsai = document.getElementById("fecha")
+	const sai = document.getElementById("pxp")
+	abre.onclick =function () {
+		pop.showModal()
+	}
+	nsai.onclick = function () {
+		pop.close()
+	}
+	sai.onclick = function () {
+		window.location = "Vida.html";
+	}
+
+</script>
+
+<style type="text/css">
+	/*muda background */
+	.conteiner{
+		left: 50%;
+		top: 50%;
+		position:absolute ;
+		transform: translate(-50%,-50%);
+		min-width: 90vw;
+		text-align: center;
+	}
+	.conteiner > button{
+		padding:5px 10px;
+		border:0;
+		border-radius: 5px;
+		color: white;
+		cursor: pointer;
+		font-size:20px;
+		font-weight: 300;
+
+	}
+	.verm{
+		background-color: indianred;
+		transition: all 0.25s ease-in-out;
+	}
+	.verd{
+		background-color: darkolivegreen;
+		transition: all 0.25s ease-in-out;
+	}
+	.azul{
+		background-color: cadetblue;
+		transition: all 0.25s ease-in-out;
+	}
+	/* pop up */
+	#pop::backdrop{
+		background-color: black;
+		opacity: 0.3;
+	}
+	#pxp,#fecha:hover{
+		color: red;
+		border-radius: 20%;
+	}
+	#pop{
+		border: 2px solid forestgreen;
+		background: skyblue;
+		border-radius: 10%;
+
+
+	}
+	body{
+		background:#86c45b ;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+	#abre{
+		color: black;
+		background: lightskyblue;
+		border-radius: 25%;
+	}
+</style>

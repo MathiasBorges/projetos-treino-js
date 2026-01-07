@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Checar login/senha</title>
+</head>
+<body>
+	<h2 style=" font-family: arial;">Formulário</h2>
+	<form method="get" id="form1" action="#" onsubmit="ok();">
+		<input id="n" type="text" name="nome1"  placeholder="Nome:" autocomplete="no">
+		<input id="s" type="password" name="senha1" placeholder="Senha:" onchange="confere();">
+		<br>
+			<h2>Confirme</h2>
+		<input id="n2" type="text" name="nome2" placeholder="Nome:">
+		<input id="s2" type="password" name="senha2" placeholder="Senha:" onchange="confere();">
+		<input id="envio" type="submit" name="envie" value="Enviar dados" style="background: ghostwhite; border: none; margin:2%; ">
+	</form>
+</body>
+</html>
+<script type="text/javascript">
+ function confere(){
+	var nome = document.querySelector('input[name=nome1]');
+	var senha = document.querySelector('input[name=senha1]');
+	var nome2 = document.querySelector('input[name=nome2]');
+	var senha2 = document.querySelector('input[name=senha2]');
+	if (senha.value === senha2.value) {
+		senha.setCustomValidity('');
+	}else{
+		senha.setCustomValidity('As senhas não estão iguais');
+	}
+	if (nome.value===nome2.value) {
+		nome.setCustomValidity('')
+	}else{
+		nome.setCustomValidity('Os nomes não conferem')
+	}
+
+}
+function ok(){
+	alert("As senhas e nomes são iguais")
+}
+
+	
+</script>
+<style type="text/css">
+	body{
+		margin: 0;
+		background: skyblue;
+		display: grid;
+		justify-content: center;
+		justify-items: center;
+	}
+	form{
+		
+		border: 5px solid indianred;
+		border-radius: 10% 0 10% 0;
+		width: 200px;
+	}
+	input{
+		margin: 4%;
+	}
+</style>

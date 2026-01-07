@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Apenas os pares!</title>
+</head>
+<body>
+	<h1 style="font-size: 2vw;">Mostrando apenas os pares entre 1 e 50<span class="blink"> . . .</span></h1>
+	<hr style="width: 75vw;">
+	<br>
+	<button class="btn" onclick="mpares()">Mostrar</button>
+	<br>
+	<div class="content" style="position: absolute;top: 70%;left: 50%;width:50%;height: 25%;translate:-50% -50%;display: flex;align-items: center;justify-content: center;"></div>
+	
+</body>
+</html>
+<style type="text/css">
+	*{
+		margin: 0;box-sizing: border-box;font-family: monospace;
+	}
+	body{
+		background: #4547AC;display: flex;flex-direction: column;align-items: center;color:palegoldenrod;
+	}
+	.blink{animation: pisq .7s ease-in-out infinite alternate-reverse;color:black;font-family: cursive;font-size: 25px;}@keyframes pisq{from{opacity: 0;} to{opacity: 100%;}}
+	.btn{width: 15vw;border: none; cursor: pointer;height: 3vh;transition: .25s ease-in;position: absolute;top: 50%;left: 50%;margin-top: -1.5vh;margin-left: -7.5vw;font-size: 2vh;}.btn:active{color: red;}.btn:hover{transform: rotate(-1deg) scale(1.1);box-shadow: 0 0 25px cyan;}
+</style>
+
+<script type="text/javascript">
+	let content = document.querySelector(".content")
+	function mpares(){
+		for (var i = 1; i < 51; i++) {
+			if (i % 2 == 0) {
+				content.innerHTML+=`<p>${i}-</p>`
+			}
+		}
+		content.innerHTML+=`<mark>Fim </mark>`
+
+	}
+</script>

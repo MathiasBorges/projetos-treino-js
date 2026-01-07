@@ -1,0 +1,72 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+
+
+</head>
+<!--corpo-->
+	<body>
+		<div>
+			<h1>Oi! Este é a minha primeira página com JS</h1>
+			<span id="tester"></span>
+			<!--script-->
+	<script type="text/javascript">
+		;
+		confirm("Tem certeza que quer sair desta conta?")
+		alert('Saindo da conta...');
+		var nome = prompt("Qual teu nome?");
+		alert(`Adeus ${nome}`); //=template string | alert("Adeus " +nome) = concatenação
+		document.getElementById("tester").innerHTML = "<p style ='color :green'>Magic com js</p>"
+
+
+		//converter STRING para NUMBER (int ou float)
+		/*let n1 = Number(prompt("Digite um número?"))
+		let n2 = Number(prompt("Digite um número?"))
+		let n3 = alert(n1 + n2)*/
+
+		//converter NUMBER para STRING (int ou float)
+		/*let n1 = String(prompt("Digite um número?"))
+		let n2 = String(prompt("Digite um número?"))
+		let n3 = alert(n1 + n2)*/
+
+	</script>
+<!--script-->
+		</div>
+	</body>
+<!--corpo-->
+
+
+<!--estilo-->
+	<style type="text/css">
+		html{
+			margin: 0;
+			background-color: #8f8fb7;
+		}
+		div{
+			align-items: center;
+			justify-content: center;
+			display: flex;
+			flex-direction: column;
+			background-color: #f75959;
+			height: 190px;
+			width: 99%;
+			position: absolute;
+			top: 40%;
+			box-shadow: 10px 10px 60px red;
+			font-family: arial;
+			color: rgb(10, 50, 1);
+			
+
+		}
+
+	</style>
+<!--estilo-->
+
+
+
+</html>

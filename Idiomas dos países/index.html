@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Influência mundial</title>
+</head>
+<body>
+	<h1 class="header1">Países mais influentes do mundo - v1.0</h1>
+	<hr style="margin-top: 10px;height: 5px;width:95vw;background: linear-gradient(to right, skyblue, palegreen);border: none;"><br>
+	<fieldset>
+		<legend>País</legend>
+		<select class="drop">
+			<option value="Intensa acumulação de capital">Estados Unidos</option>
+			<option value="Grande arsenal nuclear e maior exportadora de gás natural">Rússia</option>
+			<option value="Um dos países mais industrializados do mundo, desempenhando grande influência econômica">China</option>
+			<option value="Influência cultural e artística">Reino Unido</option>
+			<option value="É uma das nações com maior excelência econômica, educacional e tecnológica">França</option>
+			<!---->
+			<option value="Influente em cultura, história e culinária">Japão</option>
+			<option value="Por ter a passagem de Jesus, deu força a propagação religiosa">Israel</option>
+			<option value="Um país próspero pelo seu grande desenvolvimento tecnológico, além de influências culturais">Coreia do Sul</option>
+			<option value="Tem a 2ª maior reserva de petróleo e a 6ª reserva de gás natural do mundo">Arábia Saudita</option>
+			<option value="Uma das economias mais desenvolvidas muldialmente">Emirados Árabes Unidos</option>
+		</select>
+	</fieldset>
+	<section style="margin-top:20px;font-size: 2.25vw;border-bottom: 1px solid red;font-family: arial;"></section>
+</body>
+</html>
+<style type="text/css">
+	*{margin: 0; box-sizing: border-box;font-family: monospace;color: white;}
+	body{height: 100vh;width: 100vw;position: absolute;background: #384869;display: flex;flex-direction: column;align-items: center;}
+	.header1{text-align: center;margin-top: 1%;}
+	fieldset{margin-top: 25vh;border-radius: 15px;}
+	.drop{width: 30vh;height:5vh;border-radius: 5px;background-color: purple;text-align:center;outline: none;border: none;font-family: cursive;font-size:3vh;}
+	.drop option{background-color: orange;color: black;}option:hover{background-color: red;}
+
+</style>
+
+<script type="text/javascript">
+	let select = document.querySelector(".drop");
+	let showElement = document.querySelector("section");
+	showElement.innerText="Intensa acumulação de capital";
+	function getbecause(){
+		select.addEventListener("change",() => {
+			let selected = select.value;
+			showElement.innerHTML=selected;
+		});
+}
+	getbecause();
+</script>

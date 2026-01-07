@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Média</title>
+</head>
+<body>
+	<h1>Média de um aluno</h1><br>
+	<label>
+		Insira a 1ª nota
+		<input type="number">
+	</label>
+
+	<label>
+		Insira a 2ª nota
+		<input type="number">
+	</label>
+	<button style="top: 18%;left: 0; position: absolute;" onclick="calculate()">Gerar média</button>
+	<div style="margin-top:60px;"></div>
+</body>
+</html>
+
+<script type="text/javascript" defer>
+	function calculate(){
+		let nota1 = parseInt(document.querySelectorAll("input")[0].value);
+		let nota2 =parseInt(document.querySelectorAll("input")[1].value);
+		let media = (nota1 + nota2) / 2;
+		const answer = document.createElement("p");
+		document.querySelector("div").appendChild(answer)
+		if (media > 6) {
+			answer.style.color="green"
+		}else{answer.style.color="red"}
+
+		answer.innerText="A média do aluno é: " + media;
+
+		if ((nota1>10) || (nota2 > 10)) {
+			alert("Escolha números entre 0 e 10")
+			document.location.reload(true)
+			//ou history.go(0);
+		}
+
+	}
+</script>

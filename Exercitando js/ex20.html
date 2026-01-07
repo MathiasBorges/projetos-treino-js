@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Contando até n</title>
+</head>
+<body>
+	<h1 style="position: absolute;top: 0;">Contando de 0 até o enésimo número</h1>
+	<form method="get" action="#">
+		<label for="nmb">Escreva o número</label>
+		<input min="1" type="number" name="" placeholder="O número é aqui ;)" required id="nmb">
+		<input type="submit" name="" value="Contar" formaction="javascript:contar()">
+	</form>
+	<section style="display: flex;align-items: center;flex-wrap: wrap; justify-content: center; position: absolute;top: 60vh;"></section>
+</body>
+</html>
+<style type="text/css">
+	*{box-sizing: border-box;margin: 0;font-family: Helvetica,serif;color: ghostwhite;flex-wrap: nowrap;}
+	body{
+		height:100vh;width: 100vw;display: flex;flex-direction: column;align-items: center;
+		background: darkolivegreen;justify-content: center;
+	}
+	form{display: flex;flex-direction: column;align-items: center; gap:15px}
+	form input{color: black;border-radius: 15px;outline: none;border: none;}
+</style>
+<script type="text/javascript">
+	function contar(){
+		let content = document.querySelector("section");
+		let n = Number(document.querySelector("#nmb").value);
+		content.innerHTML+=`<h2 style="margin-right:10px;">Contando de 0 até ${n}</h2>`
+		for (var i = 0; i < (n+1); i++){
+			content.innerHTML+=`<p>${i}👉</p>`
+		}
+		content.innerHTML +=`<p style="margin-right:10px;"></p>`
+	}
+</script>

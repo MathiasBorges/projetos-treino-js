@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>
+		-vida
+	</title>
+</head>
+<body>
+	<div class="tabua">
+		<div class="pergunta">
+			<label class="DNasc">Dia do Nasc.</label>
+			<label class="MNasc">Mês do Nasc.</label>
+			<label class="ANasc">Ano do Nasc.</label>	
+		</div>
+		<div class="inasc">
+				<input id="An" type="text" name="" placeholder="Ano do Nasc." >
+				<input id="Mn" type="text" name="" placeholder="Mês do Nasc.">
+				<input id="Dn" type="text" name="" placeholder="Dia do Nasc.">
+		</div>
+		<div class="atuais">
+			<label class="DAt">Dia atual</label>
+			<label class="MAt">Mês atual</label>
+			<label class="AAt">Ano atual</label>
+		</div>
+		<div class="iat">
+				<input id="Ant" type="text" name="" placeholder="Ano atual" >
+				<input id="Mnt" type="text" name="" placeholder="Mês atual">
+				<input id="Dnt" type="text" name="" placeholder="Dia atual">
+		</div>
+		<button id="btcal" onclick="calc()">Calcular</button>
+		<div class="Rs"> <span class="dv">Dias de vida: <span id="dvida"> </span> </span>
+		<span class="pxa">Prox. Aniversário: <span id="aniv"> </span> </span> </div>
+	</div>
+</body>
+</html>
+
+<style type="text/css">
+	.dv, .pxa{
+		position: relative;
+	}
+
+	html{
+		margin: 18px 132px 108px -52px;
+	}
+	body{	
+
+		position: relative;
+		background: #4a6eed;
+		font-family: Arial;
+		color: #d4dad4;
+		margin: 0 5% 5% 0;
+	}
+	#btcal{
+		transform: translate(-140px,140px);
+		width: 100px;
+		height: 40px;
+		border-radius: 20% 0 20% 0;
+		background:#FFFFFF ;
+		color: #4e664e;
+		font-size: 20px;
+		border-color: d4dad4;
+		cursor: pointer;
+		transition: 0.5s;
+		position: relative;
+	}
+	#btcal:hover{
+		color: red;
+	}
+	.tabua{
+		background:#4e664e;
+		margin: 10% 0 0 25%;
+		width: 60vw;
+		height: 60vh;
+		border-radius: 15%;
+		position: absolute;
+		display: flex;
+  		flex-wrap: wrap;
+    	align-content: center;
+    	justify-content: flex-start;
+    	align-items: center;
+    	flex-direction: column;
+    	transform: translate(-1%,-16%);
+	}
+	.pergunta > label{
+		display: inline-block;
+		margin: 20%;
+		font-family: Arial;
+		transform: translate(10px,0px);
+		}
+	.atuais > label{
+		display: inline-block;
+		margin: 20%;
+		transform: translate(10px,50px);
+
+	}
+	 .inasc > input{
+		 position: relative;
+   		 display: grid;
+   		 margin: -50% 67px 0px 15%;
+   		 transform: translate(-5px,67px);
+
+		}
+		.iat > input{
+			position: relative;
+   		 display: grid;
+   		 margin: -50% 67px 0px 15%;
+   		 transform: translate(-20px,167px);
+		}
+		.Rs{
+			transform: translate(-89%,9em);
+			display: flex;
+			flex-direction: column;
+    		align-items: stretch;
+    		font-size: 20px;
+}
+		
+</style>
+
+<script type="text/javascript">
+	//declaração inicial -> data
+	let date = new Date();
+	const dia  = date.getDate()
+	const mes = date.getMonth()+1
+	const ano = date.getFullYear()
+
+	//
+	document.getElementById('Dnt').value = dia
+	document.getElementById('Mnt').value = mes
+	document.getElementById('Ant').value = ano
+	var verifica = ""
+	//
+	let dias = [0,31,28,31,30,31,30,31,31,30,31,30,31]
+function calc() {
+	const diaN = parseInt(document.getElementById('Dn').value);
+	const mesN = parseInt(document.getElementById('Mn').value);
+	const anoN = parseInt(document.getElementById('An').value);
+	//
+	const dayA = parseInt(document.getElementById('Dnt').value);
+	const monthA = parseInt(document.getElementById('Mnt').value);
+	const yearA = parseInt(document.getElementById('Ant').value);
+	if ((Mnt<13 && Mnt>0) && (Mn<13 && Mn>0)){
+		if ((dayA<dias[Mnt]+1 && dayA >0) && (diaN<dias[Mnt]+1 && dayA>0)){
+			verifica="ok"
+		} else{
+			verifica="not"
+		}
+	} else{
+		verifica="not"
+	}
+	if ((mesN === 2 || monthA === 2) && (dayA === 29 || diaN ===29)) {
+		var verificaBissextoAnt = yearA%4
+		var verificaBissextoAnoN = anoN%4
+		if (verificaBissextoAnt ===0) {
+			verifica = "ok"
+		}
+		if (verificaBissextoAnoN ===0) {
+			verifica= "ok"
+		}
+	}
+	if (verifica ==="not") {
+		document.getElementById('dvida').innerHTML = "A data não existe"
+		document.getElementById('aniv').innerHTML = "Coloque outra data"
+	}
+
+	//Processamento
+	if (verifica = "ok"){
+		var diasAI = (yearA - anoN - 1)*365
+		diasAI = diasAI + (dias[mesN] - diaN)
+	
+	var bissexto =0
+	for (var i = parseInt(anoN);i<parseInt(yearA)+1;) {
+		var rest =0;
+		rest= i % 4
+		if (rest === 0) {
+			diasAI = diasAI+1
+			bissexto = bissexto+1
+		}
+		i= i+1
+	}
+	for (var c = mesN+1; c<13;){
+		diasAI = diasAI + dias[c];
+		c=c+1
+	}
+	for (var c2 = 1; c2<monthA;){
+		diasAI = diasAI + dias[c2];
+		c2=c2+1
+	}
+	diasAI = diasAI + dayA;
+
+	if ((mesN > 2) && (anoN % 4 === 0)) {
+		diasAI = diasAI -1
+	}
+	if ((monthA ===1) && (yearA % 4 === 0)) {
+		diasAI = diasAI-1
+	}
+	if ((monthA === 2) && (dayA < 29)) {
+		diasAI=diasAI-1
+	}
+	var proxniver = 0
+	if ((dayA === diaN) && (monthA ===mesN)) {
+		if ((yearA+1) % 4 === 0) {
+			proxniver =366;
+		} else{
+			proxniver=365
+		} 
+	}
+
+	if ( ((dayA > diaN) && (monthA === mesN)) || (monthA > mesN)) {
+		proxniver = (yearA+1-anoN)*365-diasAI+bissexto
+		if (((yearA+1)%4)===0) {
+			proxniver= proxniver+1
+		}
+	}
+	if ( ((dayA < diaN)&&(monthA<=mesN)) || ((dayA>=diaN) && (monthA<mesN)) ) {
+		proxniver = (yearA - anoN)*365 - diasAI+bissexto
+		if ((((yearA+1)%4)===0) && (monthA<3) ) {
+			proxniver = proxniver+1;
+		}
+	}
+
+	document.getElementById('dvida').innerHTML =diasAI + " dias"
+	document.getElementById('aniv').innerHTML = proxniver + " dias"
+
+	}
+}
+
+
+</script>

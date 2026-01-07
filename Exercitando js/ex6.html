@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Média de um aluno v2</title>
+</head>
+<body>
+	<h1>Consulte a média de um aluno</h1><hr><br>
+	<label>Insira o nome do aluno<input class="nome" type="text"></label>
+	<label>Insira a 1ª nota<input class="nota1" type="number"></label>
+	<label>Insira a 2ª nota<input class="nota2" type="number"></label>
+	<button style="margin-top: 10px;margin-left: 35px; cursor: pointer;background: #fff;" onclick="calculate()">Calcular média</button>
+	<section class="content"></section>
+</body>
+</html>
+<style type="text/css">
+	body{background: #667f7e; color: white}
+	label{margin-left: 10px;}
+	 input, button{
+		display: flex;border: 3px solid palevioletred;border-radius: 10px;outline: none;transition: 0.25s;
+	}
+	label input:focus{transform: scale(1.05);
+	}
+</style>
+
+<script type="text/javascript">
+	function calculate(){
+		let nome = document.querySelector(".nome").value;
+		let nota1 = Number(document.querySelector(".nota1").value);
+		let nota2 = Number(document.querySelector(".nota2").value);
+		let media = (nota1 + nota2) / 2;
+		let P = document.createElement("p");
+		let failWin = document.createElement("strong");
+
+		if (media>=6) {
+			failWin.innerHTML=`Parabéns, ${nome}!!!`+ "<hr>";
+		}else{failWin.innerHTML= `Precisa estudar mais, ${nome}!`+ "<hr>"};
+		P.appendChild(failWin);
+		if (isNaN(nome) === false ) {alert("O nome só pode receber letras!"); history.go(0)
+};
+		if ((nota1 >10) || (nota2>10) || (nota1<0)) {alert("As notas só podem ser entre 0 e 10");history.go(0)
+};
+
+		P.innerText = `O aluno ${nome} teve como média final: ${media}`;
+
+		document.querySelector(".content").appendChild(P); 
+		document.querySelector(".content").appendChild(failWin)
+
+	}
+</script>

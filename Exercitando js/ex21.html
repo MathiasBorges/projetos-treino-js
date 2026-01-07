@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Contagem 2.0</title>
+</head>
+<body>
+	<h1 style="text-align: center;">Contagem "inteligente"</h1><br>
+	<form action="#" method="get">
+		<input type="number" name="" min="1" required placeholder="valor inicial" class="n1">
+		<input type="number" name="" min="1" required placeholder="valor final" class="n2">
+		<input type="submit" name="" formaction="javascript:conta2()" value="Executar" >
+	</form>
+	<fieldset style="text-align:center;margin-top: 25px;display: none;" class="content"></fieldset>
+</body>
+</html>
+<style type="text/css">
+	*{margin: 0;box-sizing: border-box;font-family: cursive;}
+	h1,form{margin: 10px;}
+	form{display: flex;align-items: center;justify-content: center;flex-direction: column;gap: 10px;}
+</style>
+<script type="text/javascript">
+	function conta2(){
+		let content = document.querySelector(".content");
+		let n1= Number(document.querySelector(".n1").value); 
+		let n2 = Number(document.querySelector(".n2").value);
+		content.style.display="block";
+		content.innerHTML+=`<legend>Contando de ${n1} até ${n2}</legend>`
+		for (var i = n1 ; i< (n2+1);i++) {
+			content.innerHTML+=`${i}👉`;
+		}
+		content.innerHTML+=`<br>`
+		if (n1 == n2) {alert("Os números são iguais, não há o que fazer")}else if (n1 > n2) {alert("O 2º valor tem que ser menor do que o 1º ")}
+
+	}
+</script>

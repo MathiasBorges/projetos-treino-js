@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Registrando Ações</title>
+</head>
+<body>
+	<h1>Irei registrar os cliques:</h1>
+	<br>
+	<button onclick="c1()">1ª ação</button>
+	<button onclick="c2()">2ª ação</button>
+	<button onclick="c3()">3ª ação</button>
+	<button onclick="c4()">4ª ação</button>
+	<section></section>
+</body>
+</html>
+<style type="text/css">*{font-family: cursive;}</style>
+
+<script type="text/javascript">
+let text = document.createElement("p");
+let localtext = document.querySelector("section").appendChild(text);
+
+	function c1() {
+		text.innerHTML+= "Clicou no 1º botão!<hr> ";
+	}
+	function c2() {
+		text.innerHTML+= "Clicou no 2º botão!<hr> ";
+	}
+	function c3() {
+		text.innerHTML+= "Clicou no 3º botão!<hr> ";
+	}
+	function c4() {
+		text.innerHTML+= "Clicou no 4º botão!<hr> ";
+	}
+</script>

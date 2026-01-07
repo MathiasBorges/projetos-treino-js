@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Contando os pares!</title>
+</head>
+<body>
+	<h1>Contando de 1 a 50</h1>
+	<hr>
+	<h2>Marcando os pares</h2>
+	<button onclick="contapar()">Contar</button>
+	<br>
+	<section class="content" style="margin-top: 20px;"></section>
+
+</body>
+</html>
+<style type="text/css">
+	*{box-sizing: border-box;margin: 0;font-family: monospace;}body{text-align: center;width: 100vw;height: 100vh;background: #383838;color: white;}button{margin-top: 10vw;width: 12.5vw;height: 3.5vh;background:bisque;color: black;outline:none;border: none;border-radius: 3px;box-shadow: 0 0 25px white;font-size: 20px;cursor: pointer;}button:active{color: red;}
+</style>
+<script type="text/javascript">
+	function contapar(){
+		let addContent = document.querySelector(".content");
+		let conte = 1;
+		while (conte < 51){
+			if (conte % 2 == 0) {
+				addContent.innerHTML+=`<strong style="color:red;"> ${conte} </strong><br>`;
+			}else{
+				addContent.innerHTML+=conte;
+			}
+			conte++
+		}
+
+	}
+</script>

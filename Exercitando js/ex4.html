@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Contador de cliques</title>
+</head>
+<body>
+	<h1 style="font-family: monospace;font-size: 40px;">Contador de click's</h1>
+	<br>
+	<button style="margin:10px 10px 0 50px ;" onclick="clica()">Clique aqui!</button><button onclick="zero()">Zerar contador</button>
+	<p style="font-size: 20px;">A quantidade de cliques é: <span class="res" style="outline: 3px dashed #bca0db;font-family: monospace;">0</span></p>
+</body>
+</html>
+<style type="text/css">
+	button{
+		background: skyblue;border-radius: 3px;
+		width: 70px;height: 50px;transition: 0.2s ease-in;cursor: pointer;border: none;
+	}
+	button:hover{
+		color: tomato;
+		transform: scale(1.1);
+	}
+</style>
+<script type="text/javascript" defer>
+	let contador = 0;
+	let answer = document.querySelector(".res");
+	function clica(){
+		contador++;
+		answer.innerText=contador;
+		if (contador >=100) {alert("Uau! Você chegou a 100 cliques...reiniciando >:)"); document.location.reload(true)}
+	}
+	function zero(){
+		contador=0;
+		answer.innerText="0"
+
+	}
+</script>

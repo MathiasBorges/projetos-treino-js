@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Contando</title>
+</head>
+<body>
+	<h1>Número de 1 até 50</h1><hr style="width:50vw;">
+	<button onclick="conta()">Contar!</button><br>
+	<p style="display:none;">Usando FOR</p>
+	<span class="content" style="display: flex;align-items: center;justify-content: center;flex-direction: column;width: 40vw;margin-top: 20px;"></span ><br>
+
+	<strong style="display:none;">Usando while</strong>
+	<span class="content1" style="display: flex;align-items: center;justify-content: center;flex-direction: column;width: 40vw;"></span>
+</body>
+</html>
+<style type="text/css">
+	*{box-sizing: border-box;margin: 0;font-family: Cursive,sans-serif;}
+	body{display: flex;justify-content: flex-start;align-items: center;flex-direction: column;height: 100vh;max-width: 100vw;background: linear-gradient(40deg,red,blue);color: white;}
+	button{width: 18vw;height:4.5vh;margin-top: 5vw;border-radius: 5px;outline: none;cursor: pointer;transition: .3s linear;background: linear-gradient(to right,green,yellow);font-size: 20px}
+	button:hover{background: black;color: white;width:20vw ;height:5vh;border-radius: 10px;font-size: 22px;}
+</style>
+<script type="text/javascript">
+	function conta(){
+		document.querySelector('p').style.display="block";
+		document.querySelector('strong').style.display="block";
+		for (var i = 1;i <51; i++) {
+			document.querySelector(".content").innerText+=` ${i} ->`;	
+		}
+		document.querySelector(".content").innerHTML+=".<br>";
+		//
+		let conte = 0; 
+		while (conte < 50){
+			conte++;
+			document.querySelector(".content1").innerText+=` ${conte} ->`;	
+		}
+		document.querySelector(".content1").innerHTML+=".<br>"
+	}
+
+</script>

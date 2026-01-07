@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Adivinhe!</title>
+</head>
+<body>
+	<h1>Adivinhe o número</h1>
+	<h2>Dica: está entre 0 e 50</h2>
+	<hr>
+	<label>Insira o número<br><input type="number" class="numero" style="color: black;"></label>
+	<button onclick="checa()">Conferir</button><button onclick="outro()">Gerar outro número</button>
+	<section class="texto"></section>
+	
+</body>
+</html>
+
+<style type="text/css">
+	*{font-family: cursive;color: yellow;}body{background: lightskyblue;}button{border-radius: 3px;background: bisque;color: black;cursor: pointer;margin-left: 10px;height: 40px;width: 150px}
+</style>
+
+<script type="text/javascript" defer>
+	let nRandom = Math.floor(Math.random() * 50);console.log(nRandom);
+	function checa(){
+		let numero = Number(document.querySelector(".numero").value);
+		let texto = document.querySelector(".texto");
+		if (nRandom > numero) {
+			texto.innerHTML+="<p>O número é maior</p>"
+		}else if(nRandom < numero){texto.innerHTML+="<p>O número é menor</p>"}else{texto.innerHTML+="<h1>VOCÊ ACERTOU</h1>";}
+	}
+
+	function outro(){
+		history.go(0);
+	}
+</script>

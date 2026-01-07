@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Operações</title>
+</head>
+<body>
+	<h1 style="text-align: center;">Faça a operação que deseja</h1>
+	<hr>
+	<fieldset style="width:10vw;">
+		<legend style="padding-inline-start: 50px; padding-inline: 50px;">Operações</legend>
+		<strong style="color: orange;">
+		Soma [1]<br>
+		Subtração [2]<br>
+		Multiplicação [3]<br>
+		Divisão [4]<br>
+	</strong>
+	</fieldset>
+	
+	<div>
+		<label>1º valor<input required type="number" name="" class="valor1"></label> <label>Operação<input required type="number" name="" class="opera" max="4"> </label> <label>2º valor<input required type="number" name="" class="valor2"></label><button onclick="calculo()" class="btn">Calcular</button>
+	</div>
+	<section style="transform: translateY(5px);"></section>
+</body>
+</html>
+<style type="text/css">
+	*{font-family:Helvetica;}body{background: beige; color: tomato;}div{display: flex;flex-direction: column;align-items: center;justify-content: center;gap: 25px;}div label{display: flex;align-items: center;flex-direction: column;}
+	.btn{width: 20vw;height: 5vh;background: tomato;color: white;font-size: 25px;border-radius: 5px;cursor: pointer;transition: 0.3s;}.btn:hover{box-shadow: 0 0 25px black;background: white;color: tomato;border: 1px solid black;}p{color: black;}
+	section > p{
+   		position: relative;
+   		left: 50%;
+   		translate: -50% 20%;
+   		border-radius: 3px;
+   		display: flex;flex-direction: row;justify-content: center;
+}
+</style>
+
+<script type="text/javascript">
+	function calculo(){
+		let section = document.querySelector("section");
+		let valor1 = Number(document.querySelector(".valor1").value);
+		let valor2 = Number(document.querySelector(".valor2").value);
+		let operacao = Number(document.querySelector(".opera").value);
+		section.style.border = "1px solid skyblue"
+		switch (operacao){
+			case 1: section.innerHTML += `<p>${valor1} + ${valor2} = <strong>${valor1 + valor2}</strong></p>`;
+				break;
+			case 2: section.innerHTML += `<p>${valor1} - ${valor2} = <strong>${valor1 - valor2}</strong></p>`;
+				break;
+			case 3: section.innerHTML+= `<p>${valor1} x ${valor2} = <strong>${valor1 * valor2}</strong></p>`;
+				break;
+			case 4: section.innerHTML+= `<p>${valor1} / ${valor2} = <strong>${valor1/valor2}</strong></p>`
+				break;
+			default:
+				alert("Alguma informação foi colocada errada...");
+		}
+	}
+</script>

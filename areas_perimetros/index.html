@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Figuras planas</title>
+	<link rel="icon" type="image" href="https://cdn-icons-png.flaticon.com/512/43/43790.png">
+</head>
+<body>
+	<h1 class="titulo">⊾ Calcule áreas e perímetros ⊿</h1>
+
+	<div class="mainContent">
+		<div> <h1>Quadrado</h1> 
+			<aside> 
+				<label>Insira apenas o valor do lado em metros</label>
+				<input placeholder="ex: 10" type="number" class="quad">
+				<button onclick="quad()">Calcular</button>
+				<div class="res_quad"></div>
+			</aside> 
+		</div>
+
+		<div><h1>Retângulo</h1> 
+			<aside>
+				<label>Insira o valor da altura e base em metros</label>
+				<input type="number" class="ret1"> <input type="number" class="ret2">
+				<button onclick="ret()">Calcular</button>
+				<div class="res_ret"></div>
+			</aside> 
+		</div>
+
+		<div><h1>Triângulo</h1> 
+			<aside>
+				<label>Insira o valor da altura e base em metros</label>
+				<input type="number" class="tri1"> <input type="number" class="tri2">
+				<button onclick="tri()">Calcular</button>
+				<div class="res_tri"></div>
+			</aside> 
+		</div>
+
+		<div><h1>Paralelograma</h1> 
+			<aside> 
+				<label>Insira o valor da altura e base em metros</label>
+				<input type="number" class="para1"> <input type="number" class="para2">
+				<button onclick="paralelo()">Calcular</button>
+				<div class="res_paralelo"></div>
+			</aside> 
+		</div>
+
+		<div><h1>Trapézio</h1> 
+			<aside> 
+				<label>Insira o valor da base menor e maior, e a altura em metros</label>
+				<input type="number" class="bme" placeholder="base menor"> <input type="number" class="bma" placeholder="base maior"> <input type="number" class="h" placeholder="altura">
+				<button onclick="trap()">Calcular</button>
+				<div class="res_trap"></div>
+			</aside> 
+		</div>
+
+		<div><h1>Circunferência</h1> 
+			<aside>
+			<label>Insira o valor do raio em metros</label> 
+				<input type="number" class="raio">
+				<button onclick="circ()">Calcular</button>
+				<div class="res_circ"></div>
+			</aside> 
+		</div>
+	</div>
+
+</body>
+</html>
+
+<style type="text/css">
+	*{margin: 0;padding: 0;box-sizing: border-box;}
+	body{width: 100vw;height: 100vh; font-family: monospace;background: linear-gradient(to left, #2c7aa4,#37BA);}
+	.titulo{position: absolute;margin: 1vh 0 0 1vw;color: #fff;font-size: 2.12vmax;font-family: cursive;}
+	.mainContent{
+		position: absolute;top: 55vh;left: 50vw;width: 95vw;height: 85vh;translate: -50% -50%;
+		display: grid;grid-template-columns: repeat(3, 33.33333333%);justify-items: center;align-items: center;	
+	}
+	@media screen and  (max-width:620px){.mainContent{grid-template-columns: repeat(2, 49.33333333%);}}
+	.mainContent > div{width:90%;height:90%;border-radius: 15px;filter: opacity(50%) drop-shadow(0 0 25px black);transition: 1s}
+	.mainContent > div:hover{filter: opacity(100%);}
+	.mainContent > div:nth-child(1){background:#6bfe02;}
+	.mainContent > div:nth-child(2){background:#e60b0f;}
+	.mainContent > div:nth-child(3){background:#ffa905;}
+	.mainContent > div:nth-child(4){background:#9c469f;}
+	.mainContent > div:nth-child(5){background:#00896d;}
+	.mainContent > div:nth-child(6){background:#f88623;}
+
+	.mainContent > div >h1{text-align: center;font-size: 2vmax;font-weight: 200;}
+	.mainContent > div >aside{
+		display: flex;align-items: center;justify-content: center;flex-direction: column;margin-top: 10%;gap: 15px;
+	}
+	.mainContent > div >aside >input{border: none;outline: none;border-radius: 5px;transition:0.8s;height:2.5vh;width:20vw;padding: 2%;font-size: 1.1vmax;}
+	.mainContent > div >aside >input:focus{transform: scale(1.1);}
+	.mainContent > div >aside >button{
+		border: none;outline: none;border-radius: 3px;width: 10vw;height:5vh;background: black;color: white;
+		padding: 0.25vw;font-size: 1vmax;cursor: pointer;border-bottom: 3px solid #3b3b3b;transition: 0.5s;
+		margin-bottom: 5%;
+	}
+	.mainContent > div >aside >button:hover{
+		transform: scale(1.05);
+	}
+	.mainContent > div >aside >div{
+		font-size: 1.1vmax;
+	}
+</style>
+
+<script type="text/javascript">
+	function quad(){
+		let lado = Number(document.querySelector(".quad").value)
+		let area = Math.pow(lado,2)
+		let res = document.querySelector(".res_quad").innerHTML=`A área é: ${area} m<sup>2</sup>`
+	}
+
+		function ret(){
+		let lado1 = Number(document.querySelector(".ret1").value)
+		let lado2 = Number(document.querySelector(".ret2").value)
+		let area = lado1*lado2
+		let res = document.querySelector(".res_ret").innerHTML=`A área é: ${area} m<sup>2</sup>`
+	}
+
+		function tri(){
+		let lado1 = Number(document.querySelector(".tri1").value)
+		let lado2 = Number(document.querySelector(".tri2").value)
+		let area = (lado1*lado2)/2
+		let res = document.querySelector(".res_tri").innerHTML=`A área é: ${area} m<sup>2</sup>`
+	}
+
+		function paralelo(){
+		let lado1 = Number(document.querySelector(".para1").value)
+		let lado2 = Number(document.querySelector(".para2").value)
+		let area =lado2*lado1
+		let res = document.querySelector(".res_paralelo").innerHTML=`A área é: ${area} m<sup>2</sup>`
+	}
+
+		function trap(){
+		let bme = Number(document.querySelector(".bme").value)
+		let bma = Number(document.querySelector(".bma").value)
+		let h = Number(document.querySelector(".h").value)
+		let area = ((bme+bma)*h)/2
+		let res = document.querySelector(".res_trap").innerHTML=`A área é: ${area} m<sup>2</sup>`
+	}
+
+		function circ(){
+		let raio = Number(document.querySelector(".raio").value)
+		let area =3.14* (raio*raio)
+		let res = document.querySelector(".res_circ").innerHTML=`A área aproximadamente é: ${area} m<sup>2</sup>`
+	}
+</script>

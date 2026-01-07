@@ -1,0 +1,19 @@
+
+		<input type="file" name="" id="envieimg">
+		<img src="" alt="Cão" id="imgDog">
+
+	<script type="text/javascript">
+		document.querySelector("#envieimg").addEventListener("change", function () {
+		const leiaimg = new FileReader();
+		leiaimg.addEventListener("load", () =>{
+			localStorage.setItem("recent-image",leiaimg.result)
+		})
+		leiaimg.readAsDataURL(this.files[0]); 
+	});
+	document.addEventListener("DOMContentLoaded", () =>{
+		const dadosImgURL = localStorage.getItem("recent-image");
+		if (dadosImgURL) {
+			document.querySelector("#imgDog").setAttribute("src",dadosImgURL)
+		}
+	});
+	</script>

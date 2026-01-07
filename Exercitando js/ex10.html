@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Data e hora</title>
+</head>
+<body>
+	<h1>Consulta exata da sua data e hora.</h1><br>
+	<button onclick="showTD()">Clique para executar a análise</button>
+	<fieldset style="display: none;width: 50%;">
+		<legend>Resultados</legend>
+		<p class="txt"></p>
+	</fieldset>
+	
+</body>
+</html>
+<style type="text/css">
+	*{font-family: FreeMono, monospace;color: steelblue;}button{width: 350px;height:50px;background: skyblue;color:whitesmoke;cursor: pointer;font-size: 18px;transition: 0.3s;border-radius: 5px;}body{background: bisque;}
+	button:hover{font-size:20px;background: whitesmoke;color: skyblue;}
+
+</style>
+<script type="text/javascript">
+	function showTD(){
+		let momento = new Date();
+		//
+		let arrayDias = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+		let dia = momento.getDay();
+		let mes = momento.toLocaleDateString("pt-br",{month:'long'});
+		let ano = momento.getYear();
+		let diasS = arrayDias[dia];
+		//
+		let Hora = momento.getHours();
+		let minutos = momento.getMinutes();
+		let segs = momento.getSeconds();
+		//
+		document.querySelector("fieldset").style.display="block";
+		let texto = document.querySelector(".txt");
+		//
+		texto.innerHTML+=`Dia: ${dia} <br>`;
+		texto.innerHTML+=`Dia da semana: ${diasS} <br>`;
+		texto.innerHTML+=`Mês: ${mes} <br>`;
+		texto.innerHTML+=`Ano: ${ano} <br>`;
+		texto.innerHTML+=`Hora: ${Hora} <br>`;
+		texto.innerHTML+=`Minutos: ${minutos} <br>`;
+		texto.innerHTML+=`Segundos: ${segs} <br>`;
+		texto.innerHTML+=`<hr>`;
+
+	}
+</script>

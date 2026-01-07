@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Par ou ímpar?</title>
+</head>
+<body style="background: #374AC5;">
+	<h1 style="color: #d66969;">Descubra se o número é par ou ímpar</h1><br>
+	<label style="color: white;">Insira o número</label>
+	<input type="number" name="" class="theN"><button class="btn" onclick="PouI()" style="cursor: pointer;margin-left: 25px;transform: scale(1.5);background: transparent;color: white;border-radius:5px;">Verificar</button>
+	<p class="txt" style="color: white;font-size: 20px;">O valor aparecerá aqui: <strong class="res"></strong></p>
+</body>
+</html>
+<style type="text/css">*{font-family: monospace;}</style>
+<script type="text/javascript">
+
+	function PouI(){
+		let numero = Number(document.querySelector(".theN").value);
+		let ans;
+		if (numero%2 == 0 ){ans=`Par`;}else{ans=`Ímpar`;}
+		document.querySelector(".res").innerText=ans;
+	}
+</script>

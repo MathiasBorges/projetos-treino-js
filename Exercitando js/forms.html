@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sign in/Login</title>
+</head>
+<body>
+	<!--Sign in--><input type="checkbox" name="" class="sforl">
+	<div class="container1">
+			<h1>Sign in</h1>
+		<form method="get" action="#" class="formss">
+			<div class="filds">
+				<label for="nome1">Name</label>
+				<input type="text" name="" id="nome1"  minlength="2" maxlength="40"  required>
+				<br>
+				<label for="email1">E-mail</label>
+				<input type="email" name="" id="email1" required>
+				<br>
+				<label for="senha1">Password</label>
+				<input type="password" name="" id="senha1" minlength="5" maxlength="40" required><br>
+				<button type="button" name="" class="inpenvia" onclick="envia()">Sign in</button>
+			</div>
+
+		</form>
+	</div>
+	<!--Login-->
+	<div class="container2"><h1>Login</h1>
+		<form method="POST" action="#" class="formsl">
+			<div class="filds2">
+				<label for="nome2">Name</label>
+				<input type="text" name="" id="nome2" minlength="2" maxlength="40" required>
+				<br>
+				<label for="senha2">Password</label>
+				<input type="password" name="" id="senha2" minlength="5" maxlength="40"  required><br>
+				<button type="button" value="Login" class="inpenvia2" onclick="confere()">Login</button>
+			</div>
+
+		</form></div>
+</body>
+</html>
+<style type="text/css">
+	@import url('https://fonts.googleapis.com/css?family=Quicksand&display=swap');
+	/**/
+	.sforl{position: absolute;top: 74%;left: 35%;z-index:100;opacity:0;width:30%;height:15%;cursor: pointer;}
+	.sforl:checked{top:12.5% ;height: 5%;width:45%;left:30%;}
+	.sforl:checked ~ .container2{width: 35%;height: 80%;transform: translate(0,7vh);border-radius: 10px;}
+	.sforl:checked ~ .container2 .formsl > .filds2{opacity: 100%;display: flex;}
+	.sforl:checked ~ .container2 .formsl{background-position: top;}
+
+	*{box-sizing: border-box;margin: 0;font-family: monospace;}
+	body{width: 100vw;height: 100vh;background:linear-gradient(310deg,#305e30,#1889b7);}
+	.container1{width: 35%;height: 80%;background: white;position: absolute;top: 50vh;left: 50vw;translate: -50% -50%;border-radius:10px;box-shadow:0 0 50px black;border: 5px solid #423f77;display: flex;align-items: center;flex-direction: column;justify-content: center;}
+	.formss{
+		position: relative;
+		width: 100%;height: 80%;background-size: 6vw;background-repeat:no-repeat;
+		background-image: url(https://cdn-icons-png.flaticon.com/512/1646/1646779.png);background-position: top;
+	}
+	h1{position: absolute;left: 50%;top: 5%;font-size: 1.5vw;color:indianred;translate: -50% -50%;}
+	.formss .filds{display: flex;flex-direction: column;align-items: center;justify-content: center;position:absolute;top:50%;left: 50%;translate: -50% -50%;}
+	 label{font-family:system-ui;color: royalblue;align-self: flex-start;}
+	 input{width: 15vw;height: 3vh;outline:none;border: 2px solid black;caret-color:#af2d2d;font-size:2vh;transition:0.5s;}
+	 input:focus{scale: 1.05;border-radius: 3px;}
+	.inpenvia,.inpenvia2{width: 80%;height:30px;margin-top: 20%;font-size: 2.5vh;border-radius: 10px;border: none;outline: none;background: indianred;color:palegreen;font-family: 'Quicksand';cursor: pointer;box-shadow: 0 0 20px 1px black;transition: 1s;font-weight: 600}
+	.inpenvia:hover{background: palegreen;color: indianred;transform: scale(1.1);box-shadow: 0 0 25px 1px black;border-radius: 15px;}
+
+	/*Login*/
+	.container2{transform: translate(0px,31.5vh); width: 35%; height: 16%;background: #3b3b3b;position: absolute;top: 50vh;left: 50vw;translate: -50% -50%;border-top-left-radius: 50px;border-top-right-radius: 50px;box-shadow:0 0 50px black;border: 5px solid #423f77;display: flex;align-items: center;flex-direction: column;justify-content: center;transition: 1s}
+	.formsl{position: relative;width: 100%;height: 80%;background-size: 4.5vw;background-repeat: no-repeat;
+		background-image: url(https://cdn-icons-png.flaticon.com/512/58/58387.png);background-position:bottom ;
+	}
+	.formsl .filds2{display: none;align-items: center;justify-content: center;position: absolute;top: 50%;left:50%;translate: -50% -50%;flex-direction: column;opacity: 0%;transition: 5s;}
+	.inpenvia2{background: palegreen;color: indianred;}.inpenvia2:hover{transform: scale(1.1);box-shadow: 0 0 25px 1px black;border-radius: 15px;background: indianred;color: palegreen;}
+	.container2 > h1{color: palegreen;font-family: Arial;}
+	.formsl label{color: bisque;font-size: 2.25vh}.formsl input{border:none;}
+	
+	
+
+</style>
+
+<script type="text/javascript">
+	function envia(){
+		let nome1 = document.querySelector("#nome1").value;
+		let email = document.querySelector("#email1").value;
+		let senha1 = document.querySelector("#senha1").value;
+		if ((nome1 === "") || (senha1 === "")) {alert("Preencha os campos!!");history.go(0)}else{alert("Dados enviados!")}
+		
+	}
+	function confere(){
+		let nome1 = document.querySelector("#nome1").value;
+		let email = document.querySelector("#email1").value;
+		let senha1 = document.querySelector("#senha1").value;
+		let nome2 = document.querySelector("#nome2").value;
+		let senha2 =document.querySelector("#senha2").value;
+		if ((nome1 === "") || (senha1 === "")) {alert("Preencha os campos!!");history.go(0)
+	}else if ((nome1===nome2) && (senha1 ===senha2)) {alert("Nome e senhas iguais"); alert("Entrando...")}else{alert("Nome, ou, senha incorretas")}
+		
+
+}
+
+ 
+		
+</script>

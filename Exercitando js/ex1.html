@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Dobro e metade</title>
+</head>
+<body>
+	<h1 style="font-family: cursive;">Descubra o dobro e a metade...</h1>
+		Insira um número<br>
+		<input type="number" class="inputN"><br>
+	<button onclick="calculate()" style="cursor: pointer;">Clique para gerar o calculo</button>
+	<div class="content"></div>
+</body>
+</html>
+<script type="text/javascript">
+	alert("Bem-vindo")
+	function calculate(){
+		let LocalAnswer = document.createElement("p");
+		LocalAnswer.style.color="blue"
+		let number = parseInt(document.querySelector(".inputN").value);
+		LocalAnswer.innerText="o dobro de " + number + " é: " + (number*2) + " e a metade é: "+ (number/2);
+		document.querySelector(".content").appendChild(LocalAnswer);
+	}
+</script>

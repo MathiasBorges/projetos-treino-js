@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Estações do ano</title>
+</head>
+<body>
+	<h1 style="text-align: center;">Estações do ano (2023)</h1><br><h2>Descubra a estação, escrevendo por extenso, ou, pelo número</h2>
+	<hr style="width:100%;">
+	<div>
+		Insira o mês<input type="text" name="" maxlength="9" class="omes"><br><button style="background: transparent;font-size: 25px;cursor: pointer;" onclick="consultando()">Consultar</button>
+	</div><br>
+	<section class="content"></section>
+</body>
+</html>
+<style type="text/css">
+	*{color: white;font-family:Helvetica;}body{background: #484a3b ;display: flex;justify-content: flex-start;align-items: center;flex-direction: column;height: 97.9vh;}div{margin-top: 5%;color: royalblue;display: flex;align-items: center;flex-direction: column;font-size: 20px;} div > input{color: royalblue;
+</style>
+<script type="text/javascript" defer>
+	
+	function consultando(){
+		let mes = document.querySelector(".omes").value;
+		let textoF = document.createElement("p");
+		document.querySelector(".content").appendChild(textoF);
+		//
+		switch (mes.toUpperCase()){
+			case 'JANEIRO': case '1': case 'FEVEREIRO': case '2': case 'MARÇO': case '3':
+				textoF.innerText+=`No mês, ${mes}, é verão!`;
+				break;
+			case 'ABRIL': case '4': case 'MAIO': case '5': case 'JUNHO': case '6':
+				textoF.innerText+=`No mês, ${mes}, é outono!`;
+				break;
+			case 'JULHO': case '7': case 'AGOSTO': case '8': case 'SETEMBRO': case '9':
+				textoF.innerText+=`No mês, ${mes}, é inverno!`;
+				break;
+			case 'OUTUBRO': case '10': case 'NOVEMBRO': case '11': case 'DEZEMBRO': case '12':
+				textoF.innerText+=`No mês, ${mes}, é primavera!`;
+				break;
+			default: 
+				alert("Alguma informação foi fornecida de maneira errada,confira se algo está escrito de modo incorreto ");
+				break
+				
+		}
+	}
+	
+</script>

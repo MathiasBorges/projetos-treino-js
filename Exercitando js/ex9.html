@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Interação com seu pc...</title>
+</head>
+<body style="background: #edc79b;">
+	<h1>Interaja conosco</h1>
+	<button onclick="data()">Ver data de agora</button><button onclick="tempo()">Ver o tempo de agora</button><button onclick="atualiza()">Atualizar</button><br>
+	<p class="dt"></p>
+</body>
+</html>
+<style type="text/css">
+	*{font-family: monospace;}
+	h1{
+		border-bottom: 1px dashed blue;color: white;
+	}
+	button{
+		width: 200px;border-radius: 5px;height: 50px;color: orangered;font-size: 15px;font-weight: 900;
+		margin: 10px;background: linear-gradient(to left, white, skyblue);cursor: pointer;transition: 0.5s ease;
+	}
+	button:hover{transform: scale(1.1); background: linear-gradient(to left, skyblue,white);}
+</style>
+<script type="text/javascript">
+
+	let text = document.querySelector(".dt");
+	let dataA = new Date;
+	function data(){
+		text.innerText=dataA.toLocaleDateString("pt-br");text.style.color="blue";text.style.fontSize="20px";
+	}
+	function tempo(){
+		text.innerText=dataA.toLocaleTimeString("pt-br");text.style.color="red";text.style.fontSize="20px";
+	}
+	function atualiza(){
+		document.location.reload(true)
+	}
+</script>

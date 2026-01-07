@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+</head>
+<body>
+	<h1>Diversos Cálculos</h1>
+	<hr style="border-style: dotted;">
+	<h2>Escolha um número</h2>
+	<input type="number">
+	<button onclick="calculos()">Calcular</button>
+	<section></section>
+</body>
+</html>
+
+<script type="text/javascript">
+	function calculos(){
+		let number = document.querySelector("input").value;
+		let Par = document.createElement("p");
+		//
+		Par.innerHTML += `Seu valor absoluto é: ${Math.abs(number)}`;
+		Par.innerHTML += `<p>Seu valor inteiro é: ${Math.trunc(number)}</p>`;
+		Par.innerHTML += `<p>Sua metade é: ${(number/2)}</p>`;
+		Par.innerHTML += `<p>Sua raiz quadrada é: ${Math.sqrt(number)}</p>`;
+		Par.innerHTML += `<p>Sua raiz cúbica é: ${Math.cbrt(number)}</p>`;
+		Par.innerHTML += `<p>${number}<sup>2</sup> é: ${Math.pow(number,2)}</p>`;	
+		Par.innerHTML+= `<hr></hr>`;
+		let clear = document.createElement("button")
+		clear.innerText="Limpar";
+		clear.onclick = function(){document.location.reload(true)};
+		document.querySelector("section").appendChild(Par);
+		document.querySelector("section").appendChild(clear);
+		
+		
+	}
+</script>
